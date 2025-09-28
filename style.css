@@ -1,0 +1,256 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: #fff;
+    color: #111;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    gap: 12px;
+    border-bottom: 1px solid #e6e6e6;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.logo span {
+    font-size: 20px;
+    padding: 6px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.logo img {
+    display: block;
+    height: 28px;
+    width: auto;
+}
+
+.pesquisar {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0; 
+}
+
+.barra-pesquisar {
+    width: 60%;
+    max-width: 560px;
+    min-width: 180px;
+    height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-right: 0;
+    border-radius: 20px 0 0 20px;
+    outline: none;
+    background: #fff;
+    font-size: 14px;
+    transition: box-shadow .15s, border-color .15s;
+}
+.barra-pesquisar:focus {
+    border-color: #b3b3b3;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+
+.teclado {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 6px 8px;
+}
+
+.botao-lupa {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #ddd;
+    border-left: 0;
+    border-radius: 0 20px 20px 0;
+    background: #fff;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.actions span {
+    font-size: 20px;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+}
+
+
+@media (max-width: 900px) {
+    .barra-pesquisar { width: 70%; }
+    .logo img { height: 24px; }
+}
+@media (max-width: 600px) {
+    .pesquisar { margin: 0 6px; }
+    .barra-pesquisar { display: none; } 
+    .botao-lupa { display: inline-flex; }
+}
+
+
+.video-section {
+    flex: 1;
+    max-width: none;
+    margin: 20px;
+}
+
+.video-section iframe {
+    width: 100%;
+    height: 200%;
+    aspect-ratio: 16/9;
+    max-height: 560px;
+    background: #000;
+    display: block;
+    border: 1px solid #e6e6e6;
+}
+
+
+.video-info {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.video-info h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 8px;
+}
+
+
+.channel-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.channel-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.channel-left img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.channel-left strong {
+    display: block;
+    font-size: 14px;
+}
+
+.channel-left p {
+    font-size: 13px;
+    color: #666;
+}
+
+
+.channel-info > button {
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: 1px solid #e6e6e6;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.channel-info > button:last-child {
+    background: #cc0000;
+    color: #fff;
+    border-color: #cc0000;
+    padding: 10px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+
+.video-actions {
+    justify-self: end;
+}
+
+.video-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: 1px solid #e6e6e6;
+    background: #fff;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.video-description {
+    border-top: 1px solid #eee;
+    padding: 10px;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.5;
+
+}
+
+.content {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    align-items: flex-start;
+}
+
+.sidebar {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+.video-card {
+  display: flex;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.video-card img {
+  width: 168px;
+  height: 94px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.video-card h4 {
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #111;
+}
+
+.video-card p {
+  font-size: 12px;
+  color: #555;
+}
